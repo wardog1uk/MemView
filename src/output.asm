@@ -58,7 +58,6 @@ show_title:
     iny
     lda #'1'+128
     sta (CURRENT_LINE_START),y
-    iny
 
     rts
 // ==========================================
@@ -263,7 +262,6 @@ output_selected_address:
 
     lda #']'+128
     sta (CURRENT_LINE_START),y
-    iny
 
     // reset to normal characters
     lda #0
