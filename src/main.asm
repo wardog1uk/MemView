@@ -98,11 +98,8 @@ increase_start_address:
 // Decrease the start address by A
 // ==========================================
 decrease_start_address:
-    // add two's complement of A to subtract
     eor #$ff
-    clc
-    adc #1
-    clc
+    sec
     adc START_ADDRESS
     bcs !+
     dec START_ADDRESS+1
