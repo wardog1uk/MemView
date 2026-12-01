@@ -365,7 +365,7 @@ output_binary:
     adc #0
 
     // output to screen
-!:  sta (CURRENT_LINE_START),y
+    sta (CURRENT_LINE_START),y
     iny
 
     // restore value
@@ -373,7 +373,7 @@ output_binary:
 
     // loop for all bits
     dex
-    bne !--
+    bne !-
 
     // restore original A
     pla
