@@ -75,6 +75,7 @@ edit_loop:
     bne !+
     jsr hide_cursor
     jsr execute
+    jsr output_screen_data
     clc
     bcc edit_byte
 
