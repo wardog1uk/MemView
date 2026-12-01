@@ -38,7 +38,7 @@ goto_address_loop:
     beq !-
 
     // check for return key
-    cmp #$0d
+    cmp #RETURN
     bne !+
 
     // return key so redraw and exit
