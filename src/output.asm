@@ -74,7 +74,7 @@ show_status_bar:
 
     jsr clear_line
 
-    // check if $0 has bit 0 set
+    // check if $1 has bit 0 set
     lda $1
     and #1
     bne !+
@@ -173,7 +173,7 @@ output_byte:
     pha
     pha
 
-    // shift high byte to low byte
+    // shift high nibble to low nibble
     lsr
     lsr
     lsr
