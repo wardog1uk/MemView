@@ -16,6 +16,7 @@
 #import "goto.asm"
 #import "help.asm"
 
+*=* "Main"
 
 // ==========================================
 // Program Entry
