@@ -156,5 +156,11 @@ exit_program:
     dex
     bne !-
     jsr clear_screen
+
+    // make sure LORAM is enabled before exiting
+    lda $01
+    ora #%00000001
+    sta $01
+
     rts
 // ==========================================

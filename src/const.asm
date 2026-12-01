@@ -31,7 +31,7 @@
 .const STATUS_LINE_START = SCREEN_RAM + (SCREEN_HEIGHT * SCREEN_WIDTH)
 
 .const TITLE_TEXT = "memory viewer"
-.const CREDIT_TEXT = "by jonathan mathews 2025"
+.const CREDIT_TEXT = "by jonathan mathews 2026"
 .const GOTO_TEXT = "goto:"
 .const HELP_TEXT = "arrows+- to move, (g)o, (e)dit, (q)uit "
 
