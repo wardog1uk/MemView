@@ -50,6 +50,6 @@ convert_hex_digit:
     rts
 
     // good - clear negative flag
-!:  ldx #0
+!:  ora #0
     rts
 // ==========================================
