@@ -6,7 +6,7 @@ clear_screen:
     ldx #0
 !:  jsr $e9ff
     inx
-    cpx #25
+    cpx #SCREEN_HEIGHT
     bne !-
 
     // reset basic cursor

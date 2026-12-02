@@ -7,8 +7,9 @@
 // Initial start address
 .const DEFAULT_ADDRESS = $c000
 
+// Screen dimensions
 .const SCREEN_WIDTH = 40
-.const SCREEN_HEIGHT = 24
+.const SCREEN_HEIGHT = 25
 
 // Table dimensions
 .const TABLE_ROWS = 21
@@ -28,7 +29,7 @@
 .const TEMP_POINTER = $fb
 
 // Address for the start of the status line
-.const STATUS_LINE_START = SCREEN_RAM + (SCREEN_HEIGHT * SCREEN_WIDTH)
+.const STATUS_LINE_START = SCREEN_RAM + (SCREEN_HEIGHT - 1) * SCREEN_WIDTH
 
 .const TITLE_TEXT = "memory viewer"
 .const CREDIT_TEXT = "by jonathan mathews 2026"
