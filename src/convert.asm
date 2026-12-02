@@ -1,9 +1,9 @@
 *=* "Convert"
-// ==========================================
-// Convert low byte of A to screen character
-// ------------------------------------------
+// ===========================================
+// Convert low nibble of A to screen character
+// -------------------------------------------
 // Adds CHAR_OFFSET to screen character
-// ==========================================
+// ===========================================
 byte_to_char:
     // mask off high byte
     and #$0f
@@ -50,6 +50,6 @@ convert_hex_digit:
     rts
 
     // good - clear negative flag
-!:  ldx #0
+!:  ora #0
     rts
 // ==========================================

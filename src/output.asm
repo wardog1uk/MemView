@@ -6,7 +6,7 @@ clear_screen:
     ldx #0
 !:  jsr $e9ff
     inx
-    cpx #25
+    cpx #SCREEN_HEIGHT
     bne !-
 
     // reset basic cursor
@@ -58,7 +58,6 @@ show_title:
     iny
     lda #'1'+128
     sta (CURRENT_LINE_START),y
-    iny
 
     rts
 // ==========================================
@@ -75,7 +74,7 @@ show_status_bar:
 
     jsr clear_line
 
-    // check if $0 has bit 0 set
+    // check if $1 has bit 0 set
     lda $1
     and #1
     bne !+
@@ -174,7 +173,7 @@ output_byte:
     pha
     pha
 
-    // shift high byte to low byte
+    // shift high nibble to low nibble
     lsr
     lsr
     lsr
@@ -263,7 +262,6 @@ output_selected_address:
 
     lda #']'+128
     sta (CURRENT_LINE_START),y
-    iny
 
     // reset to normal characters
     lda #0
@@ -367,7 +365,7 @@ output_binary:
     adc #0
 
     // output to screen
-!:  sta (CURRENT_LINE_START),y
+    sta (CURRENT_LINE_START),y
     iny
 
     // restore value
@@ -375,7 +373,7 @@ output_binary:
 
     // loop for all bits
     dex
-    bne !--
+    bne !-
 
     // restore original A
     pla

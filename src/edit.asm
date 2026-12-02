@@ -75,6 +75,7 @@ edit_loop:
     bne !+
     jsr hide_cursor
     jsr execute
+    jsr output_screen_data
     clc
     bcc edit_byte
 
@@ -111,32 +112,20 @@ edit_loop:
 // Point CURRENT_ADDRESS to selected address
 // ==========================================
 get_selected_address:
-    // set current address to start address
+    // calculate byte offset: (SELECTED_ROW * 8) + SELECTED_COLUMN
+    lda SELECTED_ROW
+    asl
+    asl
+    asl
+    ora SELECTED_COLUMN
+
+    // add offset to start address
+    clc
+    adc START_ADDRESS
+    sta CURRENT_ADDRESS
     lda START_ADDRESS+1
+    adc #0
     sta CURRENT_ADDRESS+1
-    lda START_ADDRESS
-
-    // loop for all rows until X is 0
-    ldx SELECTED_ROW
-!:  beq !++
-
-    // add table width
-    clc
-    adc #TABLE_COLS
-    bcc !+
-    inc CURRENT_ADDRESS+1
-
-    // decrement X and restart loop
-!:  dex
-    clc
-    bcc !--
-
-    // add columns
-!:  clc
-    adc SELECTED_COLUMN
-    bcc !+
-    inc CURRENT_ADDRESS+1
-!:  sta CURRENT_ADDRESS
 
     rts
 // ==========================================
@@ -147,7 +136,6 @@ get_selected_address:
 // ==========================================
 execute:
     jmp (CURRENT_ADDRESS)
-    rts
 // ==========================================
 
 

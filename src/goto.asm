@@ -38,7 +38,7 @@ goto_address_loop:
     beq !-
 
     // check for return key
-    cmp #$0d
+    cmp #RETURN
     bne !+
 
     // return key so redraw and exit
@@ -52,7 +52,7 @@ goto_address_loop:
     bmi goto_address_loop
 
     // handle hex digit
-    // shift address left by one byte
+    // shift address left by one nibble
     asl START_ADDRESS
     rol START_ADDRESS+1
     asl START_ADDRESS
