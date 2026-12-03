@@ -182,6 +182,11 @@ get_input_when_editing:
     pla
     jsr output_byte
 
+    // update ASCII character
+    ldx SELECTED_COLUMN
+    ldy ASCII_OFFSET,x
+    sta (CURRENT_LINE_START),y
+
     // show cursor
     jsr show_cursor
 
