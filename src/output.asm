@@ -44,8 +44,7 @@ show_title:
 
 !:  lda TITLE,x
     beq !+
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
     iny
     inx

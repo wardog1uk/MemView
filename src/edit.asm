@@ -268,16 +268,14 @@ toggle_selection:
 
     // invert first digit
     lda (CURRENT_LINE_START),y
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
 
     iny
 
     // invert second digit
     lda (CURRENT_LINE_START),y
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
 
     rts

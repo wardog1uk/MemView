@@ -17,8 +17,7 @@ goto_address:
     // output GOTO text
 !:  lda GOTO,x
     beq goto_address_loop
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
     iny
     inx

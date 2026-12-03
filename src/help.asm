@@ -11,8 +11,7 @@ show_help:
     ldx #0
 !:  lda TITLE,x
     beq !+
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
     iny
     inx
@@ -23,8 +22,7 @@ show_help:
     ldx #0
 !:  lda CREDIT,x
     beq !+
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
     iny
     inx
@@ -43,8 +41,7 @@ show_help:
     // output help text
 !:  lda HELP,x
     beq !+
-    clc
-    adc #128
+    eor #$80
     sta (CURRENT_LINE_START),y
     iny
     inx
